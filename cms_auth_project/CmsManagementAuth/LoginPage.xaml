@@ -1,0 +1,55 @@
+<Window x:Class="CmsManagementAuth.LoginPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вход в систему"
+        Height="620"
+        Width="460"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource PrimaryBackgroundBrush}">
+    <Grid>
+        <Border Width="360"
+                Padding="30"
+                Background="{StaticResource CardBrush}"
+                BorderBrush="{StaticResource BorderBrushColor}"
+                BorderThickness="1"
+                CornerRadius="14"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center">
+            <StackPanel>
+                <Image Source="Assets/logo.png"
+                       Width="110"
+                       Height="110"
+                       Margin="0,0,0,18"
+                       HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Вход в систему" Style="{StaticResource HeaderTextStyle}"/>
+                <TextBlock Text="CMS - управление контентом сайта"
+                           Style="{StaticResource HintTextStyle}"
+                           Margin="0,0,0,14"/>
+
+                <TextBlock Text="Логин / Email" Style="{StaticResource LabelTextStyle}"/>
+                <TextBox x:Name="EmailTextBox" Style="{StaticResource InputTextBoxStyle}"/>
+
+                <TextBlock Text="Пароль" Style="{StaticResource LabelTextStyle}"/>
+                <PasswordBox x:Name="PasswordBox" Style="{StaticResource InputPasswordBoxStyle}"/>
+
+                <Button Content="Войти"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Click="LoginButton_Click"/>
+
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Center"
+                            Margin="0,18,0,0">
+                    <TextBlock Text="Нет аккаунта?"
+                               Foreground="{StaticResource SecondaryTextBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,4,0"/>
+                    <Button Content="Зарегистрироваться"
+                            Style="{StaticResource LinkButtonStyle}"
+                            Click="OpenRegistrationButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
