@@ -48,6 +48,7 @@ CREATE TABLE materials (
     slug VARCHAR(220) NOT NULL UNIQUE,
     summary TEXT NOT NULL,
     content TEXT NOT NULL,
+    image LONGBLOB NOT NULL,
     author_id INT NOT NULL,
     editor_id INT,
     category_id INT NOT NULL,
@@ -246,6 +247,7 @@ BEGIN
             slug,
             summary,
             content,
+            image,
             author_id,
             editor_id,
             category_id,
@@ -262,6 +264,10 @@ BEGIN
                 'Основной текст ', LOWER(content_type), ' №', i,
                 '. Здесь хранится содержимое публикации для учебной системы управления контентом. ',
                 'Материал используется для проверки поиска, фильтрации, публикации, SEO и связей между таблицами.'
+            ),
+            CONCAT(
+                UNHEX('89504E470D0A1A0A'),
+                UNHEX(SHA2(CONCAT('cms_main_image_', i), 256))
             ),
             ((i - 1) MOD 18) + 1,
             CASE
@@ -414,7 +420,6 @@ SELECT
     m.title,
     m.slug,
     m.summary,
-    m.content,
     c.name AS category_name,
     CONCAT(u.last_name, ' ', u.first_name) AS author_name,
     m.publication_date,
@@ -470,5 +475,3 @@ SET DEFAULT ROLE 'cms_manager_role' TO 'cms_manager'@'localhost';
 SET DEFAULT ROLE 'cms_admin_role' TO 'cms_admin'@'localhost';
 
 FLUSH PRIVILEGES;
-
-SELECT 'База данных cms_management успешно создана и заполнена тестовыми данными.' AS result_message;
